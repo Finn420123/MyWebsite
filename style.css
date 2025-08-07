@@ -1,12 +1,472 @@
 /* styles.css */
-* {
+
+/* Basis-Setup */
+body {
+  font-family: Montserrat , sans-serif;
+  line-height: 1.6;
+
   margin: 0;
   padding: 0;
+  background: url('assets/strukturierter-hintergrund-fur-eine-solide-bemalte-betonwand.jpg') center/cover fixed;
+  color: #ffffff;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+}
+
+/*Fußzeile: Kontakt */
+.unten-normal {
+  text-align: center;
+  position: relative;
+  font-weight: bold;
+  margin-top: 50px;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+
+.unten-normal::before {
+  content: '';
+  position: absolute;
+  top: -2rem;                /* exakt Höhe des margin-top */
+  left: 0;
+  width: 100%;
+  height: 2rem;
+  background-color: rgba(0, 0, 0, 0.5);    /* Farbe im Lückenbereich */
+  z-index: -1;               /* hinter den Footer legen */
+}
+
+/* Navbar Anfang */
+.navbar {
+  background: rgba(0, 0, 0, 0.75); 
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;        /* darüber liegend */
+  padding: 0.75rem 1.5rem;
+  padding-top: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  
+}
+
+*, *::before, *::after {   /* damit die navbar nicht über den bildschirm hinaus geht */
   box-sizing: border-box;
 }
-body {
-  font-family: Montserrat , Bold;
-  line-height: 1.6;
-  background-color: #383838;
+
+/* Listen-Layout für Links */
+.nav-list {
+  display: flex;
+  justify-content:  flex-end;  
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Einfache Abstände */
+.nav-item + .nav-item {
+  margin-left: auto;
+}
+
+/* Link-Styling */
+.nav-link {
+  color: #eee;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #567896;
+}
+
+/* Content-Abstand, damit nichts hinter der fixed Nav verschwindet */
+.tile-container {
+  padding-top: 4rem; /* entspricht in etwa Höhe von .navbar */
+}
+
+/* Responsive: weniger Padding bei kleineren Bildschirmen */
+@media screen and (max-width: 480px) {
+  .navbar {
+    padding: 0.5rem 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+
+  .tile-container {
+    padding-top: 3.5rem;
+  }
+}
+/* Navbar ende */
+
+
+
+/* Container für alle Kacheln */
+.tile-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; /* Abstand zwischen den Kacheln */
+}
+
+/* Einzelne Kachel */
+.tile {
+  display: flex;
+  align-items: center;
+
+  border: 5px solid rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+/* Bildseite */
+.tile-image {
+  flex: 0 0 50%;
+  max-width: 50%;
+  display: block;
+  overflow: hidden;
+  position: relative;
+
+  
+}
+
+.tile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+
+/* Textseite */
+.tile-text {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: 2rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-direction: column;
+}
+
+.tile-text h2 {
+  margin-top: 0;
+  font-size: 2rem;
+  color: #fff;
+}
+
+.tile-text p {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: #fff;
+  background: rgba(0,0,0,0.3);
+}
+
+/* passt, Hover-Effekte */
+.tile-image:hover img {
+  transform: scale(1.05);
+}
+
+.tile-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  transition: background .3s ease;
+}
+
+.tile-image:hover::after {
+  background: rgba(0,0,0,0.1);
+}
+
+/* Wechselnde Reihenfolge (Alternierung) */
+.tile:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+/* Responsive: auf 1 Spalte ab ≤768px */
+@media screen and (max-width: 768px) {
+  .tile-image,
+  .tile-text {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+
+/* -------------           InfosZuMir-SEITE         -------------*/
+/* Header */
+.site-header {
+  padding: 2rem 0;
+  text-align: center;
+  border-bottom: 3px solid #ffffff;
+}
+.site-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+.site-header p {
   color: #ffffff;
+  margin-bottom: 2rem;
+}
+.site-nav a {
+  margin: 0 0.5rem;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+
+  background: rgba(0, 0, 0, 0.25); 
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;        /* darüber liegend */
+  padding: 0.75rem 1.5rem;
+  padding-top: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.site-nav a:hover {
+  color: #567896;
+}
+/* Container mit gleichmäßigem Abstand zu den Rändern */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+/* Sektionen */
+.section {
+  margin-top: 2rem;
+}
+.section h2 {
+  font-size: 1.5rem;
+  border-bottom: 4px solid rgba(0,0,0,0.5);
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+}
+/* Einzelne Einträge */
+.item {
+  margin-bottom: 2rem;
+}
+.item .period {
+  display: block;
+  font-size: 0.9rem;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+/* Skill-Liste */
+.skill-list {
+  list-style: none;
+}
+.skill-list li {
+  margin-bottom: 0.5rem;
+  padding-left: 1rem;
+  position: relative;
+}
+.skill-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #ffffff;
+}
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.btn:hover {
+  background: rgba(0,0,0,1);
+}
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 2rem 0;
+  border-top: 1px solid #eee;
+  font-size: 0.9rem;
+}
+/* Responsive */
+@media (max-width: 600px) {
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+
+
+/* -------------           SOCIALS-SEITE         -------------*/
+
+/* Container für Links */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+/* Gemeinsamer Stil für jeden Link */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 200px;
+  border: 5px solid #ccc;
+  border-radius: 8px;
+  transition: border-color 0.3s, transform 0.3s;
+  background: white;
+}
+/* Hover-Effekt */
+.social-link:hover {
+  border-color: #0073b1;  /* Beispiel-Linkfarbe */
+  transform: translateY(-4px);
+}
+/* Logo-Größe */
+.social-link img {
+  width: 100px;
+  height: 100px;
+}
+/* Optional: Unterschiedliche Rahmenfarben */
+.instagram:hover { border-color: #f5266b; }
+.linkedin:hover  { border-color: #0077B5; }
+.youtube:hover   { border-color: #FF0000; }
+.email:hover     { border-color: #eed80f; }
+
+/* -------------           PROJEKT-SEITE         -------------*/
+
+.containerbild {
+  display: block;
+  margin: 0 auto;
+  border: 5px solid #ccc;
+
+  width: 100%;
+  max-width: 400px;
+}
+
+/* -------------           FREIZEIT-SEITE         -------------*/
+
+/* Gemeinsame Section-Abstände */
+.timeline-section {
+  margin-bottom: 4rem;
+}
+
+/* Section-Überschrift */
+.timeline-section h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.5) ;
+}
+
+.timeline {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* Vertikale Linie in der Mitte */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: rgba(255, 255, 255, 0.356);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2rem 0;
+  width: 100%;
+}
+
+/* Marker-Punkt auf der Linie */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 6rem;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: #5fc440;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+/* Beide Content-Boxen sind 45% breit */
+.timeline-item .content {
+  width: 45%;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgb(0, 0, 0);
+  border-radius: 4px;
+}
+
+/* Erstes Kind: Text links, Bild rechts */
+/* Zweites Kind: Bild links, Text rechts (und so weiter) */
+.timeline-item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+/* Bild-Styling */
+.timeline-item .content.image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+/* Typografie */
+.timeline-item .content.text h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.timeline-item .content.text .date {
+  display: block;
+  font-size: 0.875rem;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.timeline-item .content.text p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Mobile-Optimierung */
+@media screen and (max-width: 600px) {
+  .timeline-item {
+    flex-direction: column !important;
+    text-align: left !important;
+  }
+
+  .timeline-item .content {
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .timeline::before {
+    left: 20px;
+  }
+
+  .timeline-item::before {
+    left: 20px;
+  }
 }
